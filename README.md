@@ -1,13 +1,15 @@
-# Karim Abouelnour — Data & AI Portfolio
+# Karim Abouelnour — Data Analytics Portfolio
 
-A serious, game-inspired portfolio for data analytics and AI automation work. It keeps the title-screen menu, side panels, case-file detail views, code tabs, sound, and keyboard navigation of the original concept, but replaces the 3D pond with a slowly drifting neural/knowledge graph built with Three.js.
+A game-inspired portfolio for data analytics and science work. It keeps the title-screen menu, side panels, project detail views, keyboard navigation, and Three.js knowledge graph of the original concept, without the audio layer.
+
+The site is built from Karim's CV: three projects covering an Excel loan dashboard, an n8n/PostgreSQL analytics pipeline, and an R statistical analysis.
 
 ## Stack
 
 - Vite 6 + vanilla JavaScript
 - Three.js for the graph centerpiece
 - Plain CSS with custom properties
-- highlight.js for code snippets
+- highlight.js for optional code snippets
 - No framework, no backend
 
 ## Run locally
@@ -35,40 +37,40 @@ index.html                 Page shell, title screen, HUD, menu, fonts
 css/
   index.css                Palette, scene layers, HUD, boot loader, layout
   title.css                Title screen and menu
-  panels.css               Panels, case detail, tabs, gallery
+  panels.css               Panels, project detail, tabs, gallery
   components.css           Buttons, chips, cards, code blocks, forms
   animations.css           Shared motion and reduced-motion rules
 js/
-  app.js                   Routing, menu, panels, sound, keyboard, scene hooks
+  app.js                   Routing, menu, panels, keyboard, scene hooks
   main.js                  Entry point
   data/
     site.js                Name, role, contact links, resume URL
-    projects.js            Case-study content and snippet imports
-    snippets/              Source files shown in the code tabs
-  pages/project.js         Case-detail rendering
+    projects.js            Project content
+    snippets/              Optional source files for code tabs
+  pages/project.js         Project detail rendering
   scene/graph.js           Three.js knowledge graph
-  ui/                      Panels, audio, toast, code block helpers
-public/                    favicon, robots.txt
+  ui/                      Panels and toast helpers
+public/                    Favicon, robots.txt, resume.pdf
 .github/workflows/         GitHub Pages deployment
 ```
 
-## Make it yours
+## Content
 
 ### 1. Contact and resume
 
-Edit `js/data/site.js`. These fields are `null` on purpose and render a "pending" state instead of a dead link:
+Edit `js/data/site.js`. Values set to `null` render a "pending" state instead of a dead link:
 
 ```js
-email: 'you@example.com',
-github: 'https://github.com/your-handle',
-linkedin: 'https://www.linkedin.com/in/your-handle',
-kaggle: 'https://www.kaggle.com/your-handle',
+email: 'karim.abouelnour2006@gmail.com',
+github: 'https://github.com/marvin5567',
+linkedin: 'https://www.linkedin.com/in/karim-abouelnour',
+kaggle: null,
 resumeUrl: './resume.pdf',
 ```
 
-Put the PDF in `public/` (for example `public/resume.pdf`). Because the site may be served from a repository subpath, use a relative URL such as `./resume.pdf` or a full URL.
+The Resume panel links to `public/resume.pdf`. Because the site may be served from a repository subpath, keep the relative URL `./resume.pdf` unless you host the PDF elsewhere.
 
-### 2. Case studies
+### 2. Projects
 
 Edit `js/data/projects.js`. Each entry supports:
 
@@ -80,9 +82,7 @@ Edit `js/data/projects.js`. Each entry supports:
 - `gallery` entries (`type: 'image'`, `url`, `label`)
 - `tabs` with `text`, `list`, `code`, and `image` sections
 
-Code sections import files from `js/data/snippets/` with Vite's `?raw` suffix, so the displayed code always matches the file.
-
-Gallery images are currently empty placeholders. Add image URLs or local paths and they will render in the case-detail gallery.
+The current entries come from the CV. Repository links and screenshots can be added when they are available. Projects without a gallery render a single-column detail layout.
 
 ### 3. SEO and metadata
 
@@ -93,8 +93,7 @@ Update the title, description, and Open Graph tags in `index.html`, plus `public
 - `ArrowUp` / `ArrowDown` — move through the title menu
 - `Home` / `End` — jump to the first or last menu item
 - `Enter` — open the selected panel
-- `Escape` — close the current panel or case detail
-- `M` — toggle sound
+- `Escape` — close the current panel or project detail
 - `Tab` — cycle focus inside an open panel (focus is trapped)
 
 ## Deployment
@@ -109,6 +108,6 @@ The included workflow (`.github/workflows/deploy-pages.yml`) builds and deploys 
 
 ## Notes
 
-- All three case studies, their metrics, company context, and code are illustrative sample content. Replace them with real project facts before publishing.
+- The three projects and their figures come from Karim's CV. The project copy describes the work performed; no source code was provided, so code tabs are omitted.
 - The site uses hash routing (`#/projects`, `#/project/slug`), so it works on static hosts without rewrite rules.
 - Motion respects `prefers-reduced-motion`; the graph pauses when the tab is hidden and falls back gracefully if WebGL is unavailable.

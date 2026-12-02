@@ -1,7 +1,7 @@
 /* =========================================================
    PANELS — panels.css
-   Workspace panels: case files, about, capabilities,
-   contact, resume, and project detail files
+   Workspace panels: projects, about, capabilities,
+   contact, resume, and project detail views
    ========================================================= */
 
 #panel-root {
@@ -605,12 +605,11 @@
 }
 
 .archive-grid:empty::after {
-  content: 'No case files match that filter.';
+  content: 'No projects match that filter.';
   grid-column: 1 / -1;
   padding: 3rem 1rem;
   text-align: center;
   font-family: var(--font-display);
-  font-style: italic;
   color: var(--muted-2);
 }
 
@@ -1082,6 +1081,11 @@ button.link-row {
   margin-bottom: clamp(1.4rem, 4vh, 2.2rem);
 }
 
+.detail-hero-wide {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 76ch;
+}
+
 .detail-kicker {
   display: flex;
   flex-wrap: wrap;
@@ -1114,7 +1118,6 @@ button.link-row {
 
 .detail-tagline {
   font-family: var(--font-display);
-  font-style: italic;
   font-size: clamp(0.98rem, 1.5vw, 1.2rem);
   font-weight: 400;
   line-height: 1.55;
@@ -1524,13 +1527,8 @@ button.link-row {
   }
 
   .panel-back span,
-  .panel-close span,
-  .panel-bar-actions .sound-label {
+  .panel-close span {
     display: none;
-  }
-
-  .panel-bar-actions .sound-toggle {
-    padding: 0.38rem 0.5rem;
   }
 
   .archive-card-media {

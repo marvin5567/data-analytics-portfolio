@@ -46,7 +46,7 @@
 
   body.has-panel .title-name {
     margin-bottom: 0.7rem;
-    font-size: clamp(1.9rem, 3.2vw, 3rem);
+    font-size: clamp(1.6rem, 2.5vw, 2.3rem);
   }
 
   body.has-panel .title-tagline,
@@ -83,14 +83,6 @@
   width: clamp(26px, 5vw, 64px);
   height: 1px;
   background: linear-gradient(90deg, rgba(95, 212, 232, 0.55), transparent);
-}
-
-.title-kicker .kicker-meta {
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted-2);
 }
 
 /* --- Name --- */
@@ -137,7 +129,6 @@
   margin-bottom: clamp(1.2rem, 3.4vh, 2.2rem);
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 1.55vw, 1.35rem);
-  font-style: italic;
   font-weight: 400;
   line-height: 1.5;
   color: var(--cream-soft);
@@ -266,7 +257,6 @@
   margin-top: 1rem;
   font-family: var(--font-display);
   font-size: 0.94rem;
-  font-style: italic;
   font-weight: 400;
   line-height: 1.5;
   color: var(--muted-2);
@@ -316,7 +306,7 @@
   }
 
   .title-name {
-    font-size: clamp(3rem, 11vw, 5.8rem);
+    font-size: clamp(2.6rem, 9vw, 4.6rem);
   }
 
   .title-tagline {
@@ -337,15 +327,11 @@
   .title-meta {
     display: none;
   }
-
-  .title-kicker .kicker-meta {
-    display: none;
-  }
 }
 
 @media (max-width: 600px) {
   .title-name {
-    font-size: 12vw;
+    font-size: 10vw;
   }
 
   .menu-meta {
@@ -392,7 +378,7 @@
 
   .title-name {
     margin-bottom: 0.9rem;
-    font-size: clamp(2rem, 5vw, 2.9rem);
+    font-size: clamp(1.8rem, 4.2vw, 2.5rem);
   }
 
   .title-menu {
@@ -429,7 +415,7 @@
 
 @media (max-height: 720px) and (min-width: 901px) {
   .title-name {
-    font-size: clamp(3rem, 7vw, 6.4rem);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
   }
 
   .title-tagline {

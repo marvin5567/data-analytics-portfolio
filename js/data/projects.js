@@ -1,52 +1,35 @@
 /**
  * Project Data Store
  *
- * Three illustrative case studies for the data & AI portfolio. The metrics,
- * company details, and code are sample content — replace them with your own
- * project facts before publishing.
- *
- * Code sections are imported verbatim with Vite's `?raw` suffix so the site
- * always shows the source exactly as written.
+ * Three projects from Karim's CV: an Excel loan dashboard, an n8n/PostgreSQL
+ * player analytics pipeline, and an R statistical analysis. The facts and
+ * figures below come from the CV; replace or extend them with repository
+ * links and screenshots when those are available.
  */
-
-import signalExtract from './snippets/signal-extract.py.txt?raw';
-import signalModel from './snippets/signal-model.sql.txt?raw';
-import signalRetention from './snippets/signal-retention.py.txt?raw';
-import ledgerExtract from './snippets/ledger-extract.py.txt?raw';
-import ledgerValidate from './snippets/ledger-validate.py.txt?raw';
-import ledgerWorkflow from './snippets/ledger-workflow.json.txt?raw';
-import atlasFeatures from './snippets/atlas-features.py.txt?raw';
-import atlasTrain from './snippets/atlas-train.py.txt?raw';
-import atlasExplain from './snippets/atlas-explain.py.txt?raw';
 
 export const projects = [
   {
-    slug: 'signal-desk',
-    title: 'Signal Desk',
-    tagline: 'A retention and revenue command center for a subscription business.',
-    description: 'An end-to-end analytics build: incremental ingestion, dbt models, cohort retention metrics, and a dashboard that shows where revenue is leaking.',
-    status: 'Analytics platform',
+    slug: 'retail-loan-dashboard',
+    title: 'Retail Bank Loan Applications Dashboard',
+    tagline: 'Cleaned 1,215 raw loan records and built a one-screen Excel dashboard for approval analysis.',
+    description: 'A BBA341 Applied Analytics project covering data cleaning, auditing, PivotTables, PivotCharts, KPI cards, slicers, and a timeline.',
+    status: 'Excel dashboard',
     statusType: 'type',
     category: 'analytics',
-    categoryLabel: 'Analytics engineering',
-    role: 'Analytics Engineer',
-    timeline: '6 weeks',
-    tech: ['Python', 'SQL', 'dbt', 'BigQuery', 'Power BI'],
+    categoryLabel: 'Excel analytics',
+    role: 'Data cleaning & dashboard',
+    timeline: 'Oct 2024 – Sep 2026',
+    tech: ['Excel', 'PivotTables', 'PivotCharts', 'Slicers'],
     accentClass: 'signal',
-    tags: ['Data Modeling', 'Retention', 'Dashboarding'],
+    tags: ['Excel', 'Data cleaning', 'Dashboard'],
     metrics: [
-      { value: '4.2M', label: 'events / day' },
-      { value: '-38%', label: 'query cost' },
-      { value: '11 min', label: 'data freshness' },
+      { value: '1,196', label: 'clean loan records' },
+      { value: '19', label: 'duplicates removed' },
+      { value: '16% → 98%', label: 'approval by credit score' },
     ],
     demoUrl: null,
     githubUrl: null,
-    gallery: [
-      { type: 'image', url: null, label: 'Retention dashboard' },
-      { type: 'image', url: null, label: 'Cohort heatmap' },
-      { type: 'image', url: null, label: 'Lineage view' },
-      { type: 'image', url: null, label: 'Metric definitions' },
-    ],
+    gallery: [],
     tabs: [
       {
         id: 'overview',
@@ -54,25 +37,128 @@ export const projects = [
         sections: [
           {
             type: 'text',
-            title: 'The problem',
-            content: 'The billing team could see monthly revenue, but not why it moved. Subscription events lived in four places, definitions disagreed, and every retention question turned into a one-off spreadsheet. The goal was a single model layer that could answer revenue, retention, and expansion questions without another ad-hoc pull.',
-          },
-          {
-            type: 'text',
-            title: 'What I built',
-            content: 'I designed an incremental ingestion job, a dbt project with staging and mart models, a metric layer for MRR, churn, and expansion, and a Power BI dashboard used in the weekly revenue review. The dashboard leads with decisions: which cohorts are slipping, which plans are expanding, and where failed payments are clustering.',
+            title: 'Project',
+            content: 'BBA341 Applied Analytics course project. The dataset started as 1,215 raw loan records in Excel and became a one-screen dashboard for comparing approval rates across customer and loan segments.',
           },
           {
             type: 'list',
             title: 'Scope',
             items: [
-              'Billing API extraction with a resumable watermark and retry policy.',
-              'dbt models for subscription events, account dimensions, and monthly revenue.',
-              'Cohort retention and lifetime value metrics with documented definitions.',
-              'Power BI dashboard plus a data dictionary handed to the finance team.',
+              'Clean and audit 1,215 raw loan records.',
+              'Standardize categorical fields and correct stored data types.',
+              'Build six PivotTables, five PivotCharts, KPI cards, two slicers, and a timeline.',
+              'Summarize approval patterns by credit score and other segments.',
             ],
           },
-          { type: 'image', title: 'Dashboard' },
+        ],
+      },
+      {
+        id: 'cleaning',
+        label: 'Data cleaning',
+        sections: [
+          {
+            type: 'text',
+            title: 'Cleaning and audit',
+            content: 'The raw file had duplicate rows, inconsistent labels, amounts stored as text, and terms or rates that could not exist. Cleaning steps were documented so the final count could be reconciled.',
+          },
+          {
+            type: 'list',
+            title: 'Changes made',
+            items: [
+              'Removed 19 duplicate records, leaving 1,196 applications.',
+              'Standardized 10 loan-status spellings.',
+              'Standardized 19 employment spellings.',
+              'Converted text-stored amounts to numeric values.',
+              'Corrected impossible terms and interest rates.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'dashboard',
+        label: 'Dashboard',
+        sections: [
+          {
+            type: 'text',
+            title: 'One-screen view',
+            content: 'The dashboard fits on one screen and uses six PivotTables and five PivotCharts. Two slicers and a timeline let the viewer filter the same view by segment and date.',
+          },
+          {
+            type: 'list',
+            title: 'Components',
+            items: [
+              'KPI cards for application volume, approval rate, and funded amount.',
+              'Approval rate by credit score band.',
+              'Slicers for customer and loan attributes.',
+              'Timeline for application dates.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'findings',
+        label: 'Findings',
+        sections: [
+          {
+            type: 'text',
+            title: 'Approval patterns',
+            content: 'Approval rates rise sharply with credit score: 16% for scores under 600 and 98% above 750. The dashboard makes that gap visible without rebuilding the analysis.',
+          },
+          {
+            type: 'list',
+            title: 'Key numbers',
+            items: [
+              'Approval rate: 16% for credit scores under 600.',
+              'Approval rate: 98% for credit scores above 750.',
+              'Final dataset: 1,196 applications after removing 19 duplicates.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'valorant-player-pipeline',
+    title: 'Valorant Player Analytics Pipeline',
+    tagline: 'An end-to-end ETL system collecting 1,200+ player profiles across nine rank tiers.',
+    description: 'A data collection, storage, and reporting system built with n8n, PostgreSQL, SQL, and Python.',
+    status: 'ETL pipeline',
+    statusType: 'type',
+    category: 'automation',
+    categoryLabel: 'Data engineering',
+    role: 'Pipeline build',
+    timeline: 'End-to-end project',
+    tech: ['n8n', 'PostgreSQL', 'SQL', 'Python'],
+    accentClass: 'ledger',
+    tags: ['ETL', 'n8n', 'PostgreSQL', 'Automation'],
+    metrics: [
+      { value: '1,200+', label: 'player profiles' },
+      { value: '9', label: 'rank tiers' },
+      { value: '300', label: 'players per tier' },
+    ],
+    demoUrl: null,
+    githubUrl: null,
+    gallery: [],
+    tabs: [
+      {
+        id: 'overview',
+        label: 'Overview',
+        sections: [
+          {
+            type: 'text',
+            title: 'Project',
+            content: 'An end-to-end data collection, storage, and reporting system for Valorant player profiles, built with n8n, PostgreSQL, SQL, and Python.',
+          },
+          {
+            type: 'list',
+            title: 'Scope',
+            items: [
+              'Collect 1,200+ profiles across nine rank tiers.',
+              'Use quota-driven claims and stratified sampling at 300 players per tier.',
+              'Normalize profile data in PostgreSQL.',
+              'Produce a Discord summary for progress and failures.',
+            ],
+          },
         ],
       },
       {
@@ -81,204 +167,60 @@ export const projects = [
         sections: [
           {
             type: 'text',
-            title: 'Incremental by default',
-            content: 'The extractor keeps a watermark of the last updated timestamp and pages until the API says there is no more data. A failed run can resume from the same point, and every batch lands as its own Parquet file so replays stay isolated.',
-          },
-          {
-            type: 'code',
-            title: 'Billing extractor',
-            filename: 'pipeline/extract_subscriptions.py',
-            language: 'python',
-            content: signalExtract,
-          },
-        ],
-      },
-      {
-        id: 'modeling',
-        label: 'Modeling',
-        sections: [
-          {
-            type: 'text',
-            title: 'A model that survives a handoff',
-            content: 'The mart deduplicates events by ID, keeps the most recent ingestion, and calculates lifetime value with a window function. It is incremental, partitioned by event date, and re-reads a three-day buffer so late-arriving events are corrected automatically.',
-          },
-          {
-            type: 'code',
-            title: 'Subscription event mart',
-            filename: 'models/marts/fct_subscription_events.sql',
-            language: 'sql',
-            content: signalModel,
-          },
-        ],
-      },
-      {
-        id: 'retention',
-        label: 'Retention',
-        sections: [
-          {
-            type: 'text',
-            title: 'Cohorts people actually use',
-            content: 'Accounts are assigned to the month of their first paid event. Retention is measured at month offsets, not calendar months, so a cohort that starts mid-quarter is still comparable to one that starts in January. The output feeds both the heatmap and the weekly review.',
-          },
-          {
-            type: 'code',
-            title: 'Cohort builder',
-            filename: 'metrics/retention.py',
-            language: 'python',
-            content: signalRetention,
-          },
-        ],
-      },
-      {
-        id: 'outcomes',
-        label: 'Outcomes',
-        sections: [
-          {
-            type: 'text',
-            title: 'What changed',
-            content: 'The weekly revenue review moved from a spreadsheet reconstruction to a fifteen-minute readout. Query cost dropped because the dashboard reads pre-aggregated marts instead of raw events, and the finance team now owns the metric definitions rather than requesting them.',
+            title: 'Collection and claims',
+            content: 'The pipeline runs in n8n and claims work in quotas so each rank tier receives the same sampling effort. Claims use SKIP LOCKED, stale claims are recovered, and daily snapshot upserts prevent duplicate records.',
           },
           {
             type: 'list',
-            title: 'Signals of success',
+            title: 'Pipeline features',
             items: [
-              'Data freshness settled at eleven minutes end to end.',
-              'Warehouse spend on the dashboard fell by 38%.',
-              'Three recurring reports were retired into one model layer.',
-              'Retention definitions were signed off by finance and success.',
+              'Quota-driven claim workflow.',
+              'Stratified sampling with 300 players per tier.',
+              'SKIP LOCKED claim logic.',
+              'Stale-claim recovery.',
+              'Daily snapshot upserts.',
             ],
           },
-          { type: 'image', title: 'Cohort view' },
         ],
       },
-    ],
-  },
-  {
-    slug: 'ledger-loop',
-    title: 'Ledger Loop',
-    tagline: 'Invoice intake that reads, checks, and routes itself.',
-    description: 'An AI-assisted accounts payable workflow: documents are parsed into structured line items, validated against purchase orders, and routed to a human only when confidence or tolerances fail.',
-    status: 'AI automation',
-    statusType: 'type',
-    category: 'automation',
-    categoryLabel: 'AI automation',
-    role: 'Automation Engineer',
-    timeline: '8 weeks',
-    tech: ['Python', 'FastAPI', 'OpenAI', 'PostgreSQL', 'n8n', 'Docker'],
-    accentClass: 'ledger',
-    tags: ['Document AI', 'Workflow Automation', 'Human-in-the-loop'],
-    metrics: [
-      { value: '94.6%', label: 'field accuracy' },
-      { value: '71%', label: 'touchless invoices' },
-      { value: '3.4 days', label: 'cycle time saved' },
-    ],
-    demoUrl: null,
-    githubUrl: null,
-    gallery: [
-      { type: 'image', url: null, label: 'Intake queue' },
-      { type: 'image', url: null, label: 'Extraction review' },
-      { type: 'image', url: null, label: 'Validation trace' },
-      { type: 'image', url: null, label: 'Workflow canvas' },
-    ],
-    tabs: [
       {
-        id: 'overview',
-        label: 'Overview',
+        id: 'data-model',
+        label: 'Data model',
         sections: [
           {
             type: 'text',
-            title: 'The problem',
-            content: 'Accounts payable was retyping invoices from PDFs into the ERP, then checking them against purchase orders by hand. Most invoices were clean; the team spent its time on the small set that was not. The brief was not "replace the team" — it was "let the team stop doing the boring seventy percent."',
-          },
-          {
-            type: 'text',
-            title: 'What I built',
-            content: 'A document intake service that extracts structured invoice data, runs deterministic checks against purchase orders and vendor records, and routes the result. Clean invoices post automatically. Ambiguous ones land in a review queue with the exact reasons attached.',
+            title: 'PostgreSQL schema',
+            content: 'The schema is normalized and uses JSONB columns for profile fields that vary by player. SQL functions and views keep parsing and reporting logic close to the data.',
           },
           {
             type: 'list',
-            title: 'Scope',
+            title: 'Storage design',
             items: [
-              'Structured extraction with a schema and confidence score.',
-              'Purchase-order matching, tolerance checks, and total reconciliation.',
-              'Review queue with side-by-side source and extracted fields.',
-              'Audit log for every automated and human decision.',
+              'Normalized tables for players, tiers, and snapshots.',
+              'JSONB columns for variable profile attributes.',
+              'SQL functions and views for parsing and reporting.',
+              'Duplicate prevention through daily upserts.',
             ],
           },
-          { type: 'image', title: 'Review queue' },
         ],
       },
       {
-        id: 'extraction',
-        label: 'Extraction',
+        id: 'reporting',
+        label: 'Reporting',
         sections: [
           {
             type: 'text',
-            title: 'Structure first, model second',
-            content: 'The model is constrained to a Pydantic schema, so a response either matches the contract or fails loudly. Every invoice carries a confidence score; anything below the floor is routed to review rather than guessed at.',
-          },
-          {
-            type: 'code',
-            title: 'Invoice extraction',
-            filename: 'services/extract_invoice.py',
-            language: 'python',
-            content: ledgerExtract,
-          },
-        ],
-      },
-      {
-        id: 'validation',
-        label: 'Validation',
-        sections: [
-          {
-            type: 'text',
-            title: 'Deterministic checks, not vibes',
-            content: 'Validation is plain Python: vendor match, purchase-order match, line-item price tolerance, and a total that reconciles. The model never decides whether an invoice is payable. It only turns a document into fields the rules can evaluate.',
-          },
-          {
-            type: 'code',
-            title: 'Validation rules',
-            filename: 'services/validate_invoice.py',
-            language: 'python',
-            content: ledgerValidate,
-          },
-        ],
-      },
-      {
-        id: 'orchestration',
-        label: 'Orchestration',
-        sections: [
-          {
-            type: 'text',
-            title: 'One workflow, explicit branches',
-            content: 'The workflow is deliberately boring. Download, extract, validate, branch, post or queue. Every failure path lands in the same review queue, and every step writes an audit record so a disputed invoice can be traced end to end.',
-          },
-          {
-            type: 'code',
-            title: 'Workflow definition',
-            filename: 'workflows/ledger-loop.json',
-            language: 'json',
-            content: ledgerWorkflow,
-          },
-        ],
-      },
-      {
-        id: 'guardrails',
-        label: 'Guardrails',
-        sections: [
-          {
-            type: 'text',
-            title: 'Automation with a brake pedal',
-            content: 'The system is designed to stop rather than improvise. Low confidence, missing purchase orders, price variance, and unreconciled totals all route to a human. The review queue shows the source document next to the extracted fields, so a reviewer can accept or correct in one pass.',
+            title: 'Monitoring',
+            content: 'Profile parsing, cleaning, and failure logging are automated. A Discord summary reports per-tier progress and flags rate-limit anomalies.',
           },
           {
             type: 'list',
-            title: 'What keeps it honest',
+            title: 'Reporting output',
             items: [
-              'Confidence floor plus deterministic validation before posting.',
-              'Human review for every exception, with reasons attached.',
-              'Full audit log of model output, rule result, and reviewer action.',
-              'Weekly accuracy sample to catch drift in vendor formats.',
+              'Automated profile parsing and cleaning.',
+              'Failure logging with reasons.',
+              'Per-tier progress summary in Discord.',
+              'Rate-limit anomaly flags.',
             ],
           },
         ],
@@ -286,32 +228,27 @@ export const projects = [
     ],
   },
   {
-    slug: 'churn-atlas',
-    title: 'Churn Atlas',
-    tagline: 'A churn model that explains itself and points to the next action.',
-    description: 'A churn scoring pipeline with a point-in-time feature builder, a calibrated classifier, SHAP explanations, and an intervention queue so success teams know who to call and why.',
-    status: 'Machine learning',
+    slug: 'udemy-course-ratings',
+    title: 'Udemy Business Course Ratings Analysis',
+    tagline: 'Statistical analysis of 9,000+ course records in R.',
+    description: 'An R and RStudio analysis using one-way ANOVA, Welch’s t-tests, and chi-square tests, with automated z-score and confidence interval reporting.',
+    status: 'Statistical analysis',
     statusType: 'type',
     category: 'ml',
-    categoryLabel: 'Applied ML',
-    role: 'Data Scientist',
-    timeline: '5 weeks',
-    tech: ['Python', 'scikit-learn', 'XGBoost', 'SHAP', 'Streamlit', 'MLflow'],
+    categoryLabel: 'Applied statistics',
+    role: 'Analysis & reporting',
+    timeline: 'Course project',
+    tech: ['R', 'RStudio', 'ANOVA', 'Welch’s t-test', 'Chi-square'],
     accentClass: 'atlas',
-    tags: ['Classification', 'Explainability', 'Experimentation'],
+    tags: ['R', 'Statistics', 'Reporting'],
     metrics: [
-      { value: '0.81', label: 'ROC AUC' },
-      { value: '2.3×', label: 'campaign lift' },
-      { value: '18', label: 'drivers tracked' },
+      { value: '9,000+', label: 'course records' },
+      { value: '95%', label: 'confidence intervals' },
+      { value: 'z-scores', label: 'automated reporting' },
     ],
     demoUrl: null,
     githubUrl: null,
-    gallery: [
-      { type: 'image', url: null, label: 'Risk queue' },
-      { type: 'image', url: null, label: 'Driver breakdown' },
-      { type: 'image', url: null, label: 'Calibration curve' },
-      { type: 'image', url: null, label: 'Cohort lift' },
-    ],
+    gallery: [],
     tabs: [
       {
         id: 'overview',
@@ -319,101 +256,80 @@ export const projects = [
         sections: [
           {
             type: 'text',
-            title: 'The problem',
-            content: 'The success team had a churn dashboard and no idea what to do with it. Risk scores arrived without reasons, so outreach defaulted to the loudest accounts. The project needed to rank accounts, explain the ranking, and connect it to an action the team could actually take.',
-          },
-          {
-            type: 'text',
-            title: 'What I built',
-            content: 'A point-in-time feature builder, a calibrated XGBoost classifier, a SHAP explanation layer, and a Streamlit queue that gives each account a risk score, its top three drivers, and a suggested play. The model is retrained on a schedule and monitored for drift.',
+            title: 'Project',
+            content: 'A statistical analysis of 9,000+ Udemy Business course records in R and RStudio, completed as coursework.',
           },
           {
             type: 'list',
             title: 'Scope',
             items: [
-              'Point-in-time features from usage, support, and billing events.',
-              'Time-series cross-validation with probability calibration.',
-              'Per-account explanations translated into plain-language drivers.',
-              'Intervention queue with holdout measurement for campaign lift.',
+              'Analyze 9,000+ course records.',
+              'Apply one-way ANOVA, Welch’s t-tests, and chi-square tests.',
+              'Automate z-score and 95% confidence interval reporting.',
+              'Present results in an R dashboard.',
             ],
           },
-          { type: 'image', title: 'Risk queue' },
         ],
       },
       {
-        id: 'features',
-        label: 'Features',
+        id: 'method',
+        label: 'Method',
         sections: [
           {
             type: 'text',
-            title: 'No future leakage',
-            content: 'Every feature is calculated as of the scoring date. Usage windows, support tickets, and failed payments are all bounded by that timestamp, which keeps offline metrics honest and makes the online job reproducible.',
-          },
-          {
-            type: 'code',
-            title: 'Feature builder',
-            filename: 'features/build.py',
-            language: 'python',
-            content: atlasFeatures,
-          },
-        ],
-      },
-      {
-        id: 'model',
-        label: 'Model',
-        sections: [
-          {
-            type: 'text',
-            title: 'Calibrated, not just ranked',
-            content: 'A ranking model is not enough when the output drives how many accounts the team calls. The classifier is wrapped in isotonic calibration and validated with a time-series split, so a score of 0.7 means roughly a seventy percent chance of churn in the window.',
-          },
-          {
-            type: 'code',
-            title: 'Training pipeline',
-            filename: 'models/train.py',
-            language: 'python',
-            content: atlasTrain,
-          },
-        ],
-      },
-      {
-        id: 'explainability',
-        label: 'Explainability',
-        sections: [
-          {
-            type: 'text',
-            title: 'A reason the team can repeat',
-            content: 'SHAP values are converted into a short driver list per account: "usage is down", "two failed payments", "an open escalation". The queue shows the drivers next to the recommended play, so the conversation starts with context instead of a score.',
-          },
-          {
-            type: 'code',
-            title: 'Driver extraction',
-            filename: 'explain/drivers.py',
-            language: 'python',
-            content: atlasExplain,
-          },
-        ],
-      },
-      {
-        id: 'measurement',
-        label: 'Measurement',
-        sections: [
-          {
-            type: 'text',
-            title: 'Did the calls work?',
-            content: 'The queue was rolled out to two pods with a held-out comparison group. The first six weeks showed a 2.3× lift in retained revenue per contacted account versus the existing prioritization. The model is now retrained monthly with a drift check on feature distributions.',
+            title: 'Statistical tests',
+            content: 'The analysis used one-way ANOVA for group differences, Welch’s t-tests where variances differed, and chi-square tests for categorical relationships. Z-scores and 95% confidence intervals were calculated in R and written into the reporting output.',
           },
           {
             type: 'list',
-            title: 'What is monitored',
+            title: 'Methods used',
             items: [
-              'ROC AUC and calibration error on the latest labelled window.',
-              'Feature drift across usage, support, and billing inputs.',
-              'Contact rate and retention lift by play and by pod.',
-              'Explanation stability for the top accounts each week.',
+              'One-way ANOVA for comparing group means.',
+              'Welch’s t-tests for pairwise comparisons with unequal variances.',
+              'Chi-square tests for categorical associations.',
+              'Z-scores and 95% confidence intervals.',
             ],
           },
-          { type: 'image', title: 'Campaign lift' },
+        ],
+      },
+      {
+        id: 'findings',
+        label: 'Findings',
+        sections: [
+          {
+            type: 'text',
+            title: 'Results',
+            content: 'The tests identified patterns across course records. The R dashboard reports the test outputs and confidence intervals so the results can be reviewed without rerunning the analysis.',
+          },
+          {
+            type: 'list',
+            title: 'Output',
+            items: [
+              'Test results summarized in the dashboard.',
+              'Automated z-score reporting.',
+              '95% confidence intervals for the reported estimates.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'reporting',
+        label: 'Reporting',
+        sections: [
+          {
+            type: 'text',
+            title: 'Reusable analysis',
+            content: 'The final output is an R dashboard that combines the statistical results with automated reporting. The workflow can be rerun when the course dataset changes.',
+          },
+          {
+            type: 'list',
+            title: 'Deliverables',
+            items: [
+              'R analysis script for the course records.',
+              'R dashboard for reviewing results.',
+              'Automated z-score and confidence interval reporting.',
+            ],
+          },
         ],
       },
     ],

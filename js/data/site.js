@@ -2,27 +2,26 @@
  * Site-wide contact + resume configuration.
  *
  * Anything left as `null` renders in a "pending" state instead of a dead link.
- * Fill these in when the real destinations are ready.
  */
 
 export const site = {
   name: 'Karim Abouelnour',
-  role: 'Data Analyst & AI Automation',
-  shortRole: 'Data & AI',
+  role: 'Data Analytics & Science',
+  shortRole: 'Data Analyst',
 
-  // Contact links — set to the full URL (or a mailto: address) when ready.
-  email: null,
-  github: null,
-  linkedin: null,
+  // Contact links from the CV.
+  email: 'karim.abouelnour2006@gmail.com',
+  github: 'https://github.com/marvin5567',
+  linkedin: 'https://www.linkedin.com/in/karim-abouelnour',
   kaggle: null,
 
-  // Resume — path or URL to the PDF. Null shows a pending state.
-  resumeUrl: null,
+  // Resume PDF (copied into public/resume.pdf).
+  resumeUrl: './resume.pdf',
   resumeUpdated: '2026',
 
   availability: [
-    'Data analyst & analytics engineering roles',
-    'AI automation & internal tooling projects',
-    'Dashboards, pipelines & reporting overhauls',
+    'Data analytics and science internships',
+    'ETL, reporting, and dashboard projects',
+    'Statistical analysis and data cleaning',
   ],
 };

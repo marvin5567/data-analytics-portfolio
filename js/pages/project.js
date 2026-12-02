@@ -7,9 +7,9 @@ import { projects } from '../data/projects.js';
 import { renderCodeBlock, initCodeBlocks } from '../components/codeBlock.js';
 
 const CATEGORY_LABELS = {
-  analytics: 'Analytics engineering',
-  automation: 'AI automation',
-  ml: 'Applied ML',
+  analytics: 'Excel analytics',
+  automation: 'Data engineering',
+  ml: 'Applied statistics',
 };
 
 function escapeHTML(value) {
@@ -40,7 +40,7 @@ function galleryMainInner(item, index) {
   if (!item) {
     return `
       ${mediaIcon.image}
-      <span class="gallery-main-label">Media not added yet</span>
+      <span class="gallery-main-label">No image available</span>
     `;
   }
 
@@ -50,7 +50,7 @@ function galleryMainInner(item, index) {
   if (!item.url) {
     return `
       ${mediaIcon[item.type] || mediaIcon.image}
-      <span class="gallery-main-label">${escapeHTML(label)} · awaiting capture</span>
+      <span class="gallery-main-label">${escapeHTML(label)} · no media</span>
     `;
   }
 
@@ -63,13 +63,7 @@ function galleryMainInner(item, index) {
 
 function galleryHTML(project) {
   const gallery = project.gallery || [];
-  if (!gallery.length) {
-    return `
-      <div class="detail-gallery">
-        <div class="gallery-main" data-gallery-main>${galleryMainInner(null, 0)}</div>
-      </div>
-    `;
-  }
+  if (!gallery.length) return '';
 
   const thumbs = gallery.map((item, index) => `
     <button
@@ -123,7 +117,7 @@ function sectionMediaHTML(project, type) {
     return `
       <div class="detail-placeholder">
         ${mediaIcon.video}
-        <span>${escapeHTML(label)} · awaiting capture</span>
+        <span>${escapeHTML(label)} · no video</span>
       </div>
     `;
   }
@@ -174,7 +168,7 @@ function renderSection(project, section) {
    --------------------------------------------------------- */
 function kickerHTML(project) {
   const parts = [
-    CATEGORY_LABELS[project.category] || project.categoryLabel || 'Case study',
+    CATEGORY_LABELS[project.category] || project.categoryLabel || 'Project',
     project.role,
     project.timeline,
   ].filter(Boolean);
@@ -245,7 +239,7 @@ function tabsHTML(project) {
   `).join('');
 
   return `
-    <div class="detail-tabs" role="tablist" aria-label="Case study sections">${nav}</div>
+    <div class="detail-tabs" role="tablist" aria-label="Project sections">${nav}</div>
     ${content}
   `;
 }
@@ -257,16 +251,16 @@ function navHTML(project, projectIndex) {
   if (!previous && !next) return '';
 
   return `
-    <nav class="detail-nav" aria-label="Case study navigation">
+    <nav class="detail-nav" aria-label="Project navigation">
       ${previous ? `
         <a class="detail-nav-link" href="#/project/${escapeHTML(previous.slug)}">
-          <span class="detail-nav-label">Previous case</span>
+          <span class="detail-nav-label">Previous project</span>
           <span class="detail-nav-title">${escapeHTML(previous.title)}</span>
         </a>
       ` : '<span></span>'}
       ${next ? `
         <a class="detail-nav-link next" href="#/project/${escapeHTML(next.slug)}">
-          <span class="detail-nav-label">Next case</span>
+          <span class="detail-nav-label">Next project</span>
           <span class="detail-nav-title">${escapeHTML(next.title)}</span>
         </a>
       ` : ''}
@@ -294,18 +288,20 @@ export function getProjectPanel(slug) {
     .map(item => `<span class="badge">${escapeHTML(item)}</span>`)
     .join('');
 
+  const gallery = galleryHTML(project);
+
   return {
     label: project.title,
-    crumb: `Case files / ${project.title}`,
+    crumb: `Projects / ${project.title}`,
     backHref: '#/projects',
-    backLabel: 'Case files',
+    backLabel: 'Projects',
     html: `
       <a class="detail-back" href="#/projects">
         <svg aria-hidden="true"><use href="#arrow-left" /></svg>
-        Back to case files
+        Back to projects
       </a>
 
-      <div class="detail-hero">
+      <div class="detail-hero${gallery ? '' : ' detail-hero-wide'}">
         <div>
           <div class="detail-kicker">${kickerHTML(project)}</div>
           <h2 class="detail-title">${escapeHTML(project.title)}</h2>
@@ -315,7 +311,7 @@ export function getProjectPanel(slug) {
           ${linksHTML(project)}
         </div>
 
-        ${galleryHTML(project)}
+        ${gallery}
       </div>
 
       ${metricsHTML(project)}

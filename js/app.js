@@ -1,39 +1,24 @@
 /**
- * App shell — hash routing, title menu, panel mounting, sound, focus.
+ * App shell — hash routing, title menu, panel mounting, and focus.
  */
 
 import { GraphScene } from './scene/graph.js';
-import { uiSound } from './ui/audio.js';
 import { getPanel, notFoundPanel } from './ui/panels.js';
 import { getProjectPanel } from './pages/project.js';
 import { showToast } from './ui/toast.js';
 
-const BASE_TITLE = 'Karim Abouelnour — Data Analyst & AI Automation';
+const BASE_TITLE = 'Karim Abouelnour — Data Analyst';
 
 const ROUTE_TITLES = {
-  projects: 'Selected work — Karim Abouelnour',
+  projects: 'Projects — Karim Abouelnour',
   about: 'About — Karim Abouelnour',
   skills: 'Capabilities — Karim Abouelnour',
   contact: 'Contact — Karim Abouelnour',
   resume: 'Resume — Karim Abouelnour',
-  notfound: 'Missing file — Karim Abouelnour',
+  notfound: 'Page not found — Karim Abouelnour',
 };
 
 const PANEL_NAMES = new Set(['projects', 'about', 'skills', 'contact', 'resume']);
-
-const SOUND_OFF_ICON = `
-  <svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-    <path d="M4 9h3l4-3v12l-4-3H4z"/>
-    <path d="M16 9l5 6M21 9l-5 6"/>
-  </svg>
-`;
-
-const SOUND_ON_ICON = `
-  <svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-    <path d="M4 9h3l4-3v12l-4-3H4z"/>
-    <path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/>
-  </svg>
-`;
 
 function escapeHTML(value) {
   return String(value ?? '')
@@ -68,23 +53,6 @@ function parseRoute() {
   if (PANEL_NAMES.has(parts[0])) return { name: parts[0] };
 
   return { name: 'notfound' };
-}
-
-function soundToggleHTML() {
-  const enabled = uiSound.isEnabled;
-  return `
-    <button
-      class="sound-toggle"
-      type="button"
-      data-sound-toggle
-      aria-pressed="${enabled}"
-      aria-label="${enabled ? 'Audio on' : 'Audio off'} — toggle interface sound"
-    >
-      ${SOUND_OFF_ICON}
-      ${SOUND_ON_ICON}
-      <span class="sound-label">${enabled ? 'Audio on' : 'Audio off'}</span>
-    </button>
-  `;
 }
 
 class App {
@@ -192,7 +160,7 @@ class App {
     if (desc && this.note) this.setNote(desc);
     this.scene?.setFocus(item.dataset.panel);
 
-    if (!silent) uiSound.hover();
+    void silent;
   }
 
   setNote(text) {
@@ -338,7 +306,6 @@ class App {
                 <span>${escapeHTML(def.backLabel || 'Back')}</span>
               </a>
             ` : ''}
-            ${soundToggleHTML()}
             <button class="panel-close" type="button" data-panel-close aria-label="Close panel">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
                 <path d="M6 6l12 12M18 6 6 18"/>
@@ -350,10 +317,6 @@ class App {
 
         <div class="panel-scroll" data-panel-scroll>
           ${def.html || ''}
-          <div class="panel-footnote">
-            <span>Karim Abouelnour · Data &amp; AI · 2026</span>
-            <span>Esc to close</span>
-          </div>
         </div>
       </section>
     `;
@@ -375,8 +338,6 @@ class App {
     } catch (error) {
       console.error('Panel failed to initialise.', error);
     }
-
-    this.syncSoundToggles();
 
     layer.addEventListener('click', (event) => {
       if (event.target === layer) {
@@ -405,39 +366,19 @@ class App {
   }
 
   goBack() {
-    uiSound.back();
     const route = parseRoute();
     this.navigate(route.name === 'project' ? '#/projects' : '#/');
   }
 
-  /* ---------------- Sound ---------------- */
+  /* ---------------- Events ---------------- */
   bindEvents() {
     this.bindKeyboard();
-    this.bindSound();
-
-    document.addEventListener('pointerdown', () => uiSound.unlock(), { passive: true });
-  }
-
-  bindSound() {
-    document.addEventListener('pointerover', (event) => {
-      const target = event.target.closest('button, a[href], [data-pending]');
-      if (!target || target.contains(event.relatedTarget)) return;
-      uiSound.hover();
-    });
 
     document.addEventListener('click', (event) => {
-      const toggle = event.target.closest('[data-sound-toggle]');
-      if (toggle) {
-        event.preventDefault();
-        this.toggleSound();
-        return;
-      }
-
       const pending = event.target.closest('[data-pending]');
       if (pending) {
         event.preventDefault();
-        uiSound.back();
-        const message = pending.dataset.pendingMessage || 'That link is not wired up yet.';
+        const message = pending.dataset.pendingMessage || 'That link is not available yet.';
         showToast(message);
         return;
       }
@@ -445,38 +386,8 @@ class App {
       const close = event.target.closest('[data-panel-close]');
       if (close) {
         event.preventDefault();
-        uiSound.back();
         this.navigate('#/');
-        return;
       }
-
-      const backLink = event.target.closest('.panel-back, .detail-back');
-      if (backLink) {
-        uiSound.back();
-        return;
-      }
-
-      const interactive = event.target.closest('a[href], button');
-      if (interactive) uiSound.confirm();
-    });
-  }
-
-  toggleSound() {
-    uiSound.toggle();
-    this.syncSoundToggles();
-  }
-
-  syncSoundToggles() {
-    const enabled = uiSound.isEnabled;
-
-    document.querySelectorAll('[data-sound-toggle]').forEach((button) => {
-      button.setAttribute('aria-pressed', String(enabled));
-      button.setAttribute(
-        'aria-label',
-        `${enabled ? 'Audio on' : 'Audio off'} — toggle interface sound`
-      );
-      const label = button.querySelector('.sound-label');
-      if (label) label.textContent = enabled ? 'Audio on' : 'Audio off';
     });
   }
 
@@ -490,12 +401,6 @@ class App {
         /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
       );
       if (typing) return;
-
-      if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'm') {
-        event.preventDefault();
-        this.toggleSound();
-        return;
-      }
 
       if (this.layer) {
         if (event.key === 'Escape') {
