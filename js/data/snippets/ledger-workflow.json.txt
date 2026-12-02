@@ -1,0 +1,53 @@
+{
+  "name": "ledger-loop-intake",
+  "trigger": {
+    "type": "webhook",
+    "path": "invoice.received"
+  },
+  "steps": [
+    {
+      "id": "download",
+      "type": "http",
+      "method": "GET",
+      "url": "{{ $json.attachment_url }}"
+    },
+    {
+      "id": "extract",
+      "type": "python",
+      "handler": "extract_invoice",
+      "input": "{{ $steps.download.body }}"
+    },
+    {
+      "id": "validate",
+      "type": "python",
+      "handler": "validate_invoice",
+      "input": "{{ $steps.extract.output }}"
+    },
+    {
+      "id": "branch",
+      "type": "switch",
+      "value": "{{ $steps.validate.output.ok }}",
+      "cases": {
+        "true": "post_to_erp",
+        "false": "review_queue"
+      }
+    },
+    {
+      "id": "post_to_erp",
+      "type": "http",
+      "method": "POST",
+      "url": "https://erp.internal/api/bills"
+    },
+    {
+      "id": "review_queue",
+      "type": "http",
+      "method": "POST",
+      "url": "https://ops.internal/api/review",
+      "body": {
+        "invoice": "{{ $steps.extract.output }}",
+        "reasons": "{{ $steps.validate.output.reasons }}"
+      }
+    }
+  ],
+  "on_error": "review_queue"
+}

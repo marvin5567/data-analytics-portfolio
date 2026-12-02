@@ -1,0 +1,60 @@
+"""Structured invoice extraction with a confidence gate.
+
+The model returns JSON that matches the schema below. Anything below
+the confidence threshold is sent to review instead of being posted.
+"""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from openai import OpenAI
+from pydantic import BaseModel, Field
+
+client = OpenAI()
+CONFIDENCE_FLOOR = 0.86
+SYSTEM_PROMPT = (
+    "Extract the invoice exactly as printed. "
+    "Never infer missing values or invent line items."
+)
+
+
+class LineItem(BaseModel):
+    description: str
+    quantity: float = Field(gt=0)
+    unit_price: float = Field(ge=0)
+    tax_rate: float | None = None
+
+
+class Invoice(BaseModel):
+    vendor: str
+    invoice_number: str
+    invoice_date: str
+    currency: Literal["USD", "EUR", "GBP", "EGP"]
+    purchase_order: str | None
+    line_items: list[LineItem]
+    total: float = Field(ge=0)
+    confidence: float = Field(ge=0, le=1)
+
+
+class NeedsReview(Exception):
+    def __init__(self, invoice: Invoice, reason: str) -> None:
+        self.invoice = invoice
+        self.reason = reason
+
+
+def extract_invoice(text: str) -> Invoice:
+    response = client.responses.parse(
+        model="gpt-4.1-mini",
+        input=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": text},
+        ],
+        text_format=Invoice,
+    )
+    invoice = response.output_parsed
+
+    if invoice.confidence < CONFIDENCE_FLOOR:
+        raise NeedsReview(invoice, reason="low_confidence")
+
+    return invoice

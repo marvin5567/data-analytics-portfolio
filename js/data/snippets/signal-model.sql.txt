@@ -1,0 +1,55 @@
+{{ config(
+    materialized='incremental',
+    unique_key='event_id',
+    partition_by={'field': 'event_date', 'data_type': 'date'},
+    cluster_by=['account_id']
+) }}
+
+with source as (
+    select * from {{ ref('stg_billing__subscription_events') }}
+    {% if is_incremental() %}
+      where event_at >= (
+          select timestamp_sub(max(event_at), interval 3 day) from {{ this }}
+      )
+    {% endif %}
+),
+
+deduped as (
+    select
+        event_id,
+        account_id,
+        subscription_id,
+        event_type,
+        event_at,
+        date(event_at) as event_date,
+        amount_cents,
+        currency,
+        plan_id,
+        row_number() over (
+            partition by event_id
+            order by ingested_at desc
+        ) as row_num
+    from source
+),
+
+final as (
+    select
+        event_id,
+        account_id,
+        subscription_id,
+        event_type,
+        event_at,
+        event_date,
+        amount_cents / 100.0 as amount,
+        currency,
+        plan_id,
+        sum(amount_cents) over (
+            partition by subscription_id
+            order by event_at
+            rows between unbounded preceding and current row
+        ) / 100.0 as lifetime_value
+    from deduped
+    where row_num = 1
+)
+
+select * from final

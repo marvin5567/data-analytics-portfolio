@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karim Abouelnour — Data Analyst & AI Automation</title>
+  <meta name="description" content="Portfolio of Karim Abouelnour — a data analyst and automation builder working across SQL, Python, dbt, and applied AI. Case files, capabilities, and contact." />
+  <meta name="author" content="Karim Abouelnour" />
+  <meta name="theme-color" content="#04060a" />
+  <meta property="og:title" content="Karim Abouelnour — Data Analyst & AI Automation" />
+  <meta property="og:description" content="Data analyst and automation builder. I turn operational data into decisions — and automate the work around it." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+  <!-- Display + body type -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js" defer></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/index.css" />
+  <link rel="stylesheet" href="./css/title.css" />
+  <link rel="stylesheet" href="./css/panels.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+</head>
+<body>
+  <!-- Shared glyphs -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <symbol id="node-mark" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+        <path d="M6 7.5 12 12l6-4.5M12 12v6.5M6 7.5 4.5 16M18 7.5 19.5 16"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="6" cy="7.5" r="1.7"/>
+        <circle cx="18" cy="7.5" r="1.7"/>
+        <circle cx="12" cy="12" r="1.7"/>
+        <circle cx="4.5" cy="16" r="1.25"/>
+        <circle cx="19.5" cy="16" r="1.25"/>
+        <circle cx="12" cy="18.5" r="1.25"/>
+      </g>
+    </symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="arrow-left" viewBox="0 0 24 24">
+      <path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+  </svg>
+
+  <!-- 3D knowledge graph -->
+  <canvas id="graph-canvas" aria-hidden="true"></canvas>
+  <div class="scene-grade" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- HUD chrome -->
+  <header class="hud" aria-label="Interface">
+    <div class="hud-top">
+      <a class="hud-mark" href="#/">
+        <span class="mark-frame"><svg width="17" height="17" aria-hidden="true"><use href="#node-mark" /></svg></span>
+        <span>K.A <span class="hud-mark-dim">/ Data &amp; AI</span></span>
+        <span class="sr-only"> — home</span>
+      </a>
+      <div class="hud-right">
+        <span class="hud-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open to work
+        </span>
+        <button class="sound-toggle" id="sound-toggle" type="button" data-sound-toggle aria-pressed="false" aria-label="Audio off — toggle interface sound">
+          <svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 9h3l4-3v12l-4-3H4z" />
+            <path d="M16 9l5 6M21 9l-5 6" />
+          </svg>
+          <svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 9h3l4-3v12l-4-3H4z" />
+            <path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" />
+          </svg>
+          <span class="sound-label">Audio off</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="hints" aria-hidden="true">
+        <span class="hint hint-home"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span class="hint hint-home"><kbd>↵</kbd> Open</span>
+        <span class="hint hint-panel"><kbd>Esc</kbd> Back</span>
+        <span class="hint"><kbd>M</kbd> Audio</span>
+      </div>
+      <div class="hud-build">
+        <strong>Data &amp; AI portfolio</strong>
+        2026 · v1.0
+      </div>
+    </div>
+  </header>
+
+  <!-- Title screen -->
+  <main id="title-screen" class="title-screen">
+    <div class="title-block">
+      <div class="title-kicker">
+        <span class="eyebrow">Portfolio</span>
+        <span class="kicker-rule"></span>
+        <span class="kicker-meta">Data analytics · AI automation</span>
+      </div>
+
+      <h1 class="title-name">
+        <span class="name-line">Karim</span>
+        <span class="name-line">Abouelnour</span>
+      </h1>
+
+      <p class="title-tagline">
+        I turn operational data into decisions — and automate the work around it.
+      </p>
+
+      <nav class="title-menu" id="title-menu" aria-label="Main menu">
+        <button class="menu-item is-selected" type="button" data-panel="projects" data-desc="Three case files across analytics, automation, and applied ML.">
+          <span class="menu-index" aria-hidden="true">01</span>
+          <span class="menu-label">Selected work</span>
+          <span class="menu-meta">03 files</span>
+          <svg class="menu-caret" aria-hidden="true"><use href="#arrow-right" /></svg>
+        </button>
+        <button class="menu-item" type="button" data-panel="about" data-desc="The short version: how I work and what I care about.">
+          <span class="menu-index" aria-hidden="true">02</span>
+          <span class="menu-label">About</span>
+          <span class="menu-meta">Profile</span>
+          <svg class="menu-caret" aria-hidden="true"><use href="#arrow-right" /></svg>
+        </button>
+        <button class="menu-item" type="button" data-panel="skills" data-desc="The tools, the stack, and the parts I own end to end.">
+          <span class="menu-index" aria-hidden="true">03</span>
+          <span class="menu-label">Capabilities</span>
+          <span class="menu-meta">Stack</span>
+          <svg class="menu-caret" aria-hidden="true"><use href="#arrow-right" /></svg>
+        </button>
+        <button class="menu-item" type="button" data-panel="contact" data-desc="Open to roles, collaborations, and useful problems.">
+          <span class="menu-index" aria-hidden="true">04</span>
+          <span class="menu-label">Contact</span>
+          <span class="menu-meta">Signal</span>
+          <svg class="menu-caret" aria-hidden="true"><use href="#arrow-right" /></svg>
+        </button>
+        <button class="menu-item" type="button" data-panel="resume" data-desc="The formal, printable version of all this.">
+          <span class="menu-index" aria-hidden="true">05</span>
+          <span class="menu-label">Resume</span>
+          <span class="menu-meta">PDF</span>
+          <svg class="menu-caret" aria-hidden="true"><use href="#arrow-right" /></svg>
+        </button>
+      </nav>
+
+      <p class="menu-note" id="menu-note" aria-live="polite">
+        <span class="note-mark">✳</span>Three case files across analytics, automation, and applied ML.
+      </p>
+
+      <div class="title-meta" aria-hidden="true">
+        <span>SQL · Python · dbt</span>
+        <span class="meta-rule"></span>
+        <span>LLM workflows · BI</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Panels / case files render here -->
+  <div id="panel-root"></div>
+
+  <!-- Boot -->
+  <div id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <svg class="boot-mark" aria-hidden="true"><use href="#node-mark" /></svg>
+      <span>Indexing workspace</span>
+      <span class="boot-bar"></span>
+    </div>
+  </div>
+
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#04060a;color:#e8eef6;font-family:sans-serif;text-align:center;padding:2rem;">
+      <p>This portfolio needs JavaScript to render the knowledge graph and its menus.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

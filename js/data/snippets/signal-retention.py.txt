@@ -1,0 +1,49 @@
+"""Cohort retention from subscription events.
+
+Each account is assigned to the month of its first paid event, then
+retention is measured at month offsets so cohorts stay comparable.
+"""
+
+import pandas as pd
+
+
+def build_cohorts(events: pd.DataFrame) -> pd.DataFrame:
+    paid = events.loc[
+        events["event_type"].isin(["invoice_paid", "renewal_paid"])
+    ].copy()
+    paid["event_month"] = paid["event_at"].dt.to_period("M")
+
+    first_paid = (
+        paid.groupby("account_id", as_index=False)["event_month"]
+        .min()
+        .rename(columns={"event_month": "cohort_month"})
+    )
+
+    activity = paid.merge(first_paid, on="account_id", how="left")
+    activity["month_offset"] = (
+        activity["event_month"] - activity["cohort_month"]
+    ).apply(lambda value: value.n)
+
+    cohort_sizes = first_paid.groupby("cohort_month")["account_id"].nunique()
+    retained = (
+        activity.groupby(["cohort_month", "month_offset"])["account_id"]
+        .nunique()
+        .rename("accounts")
+        .reset_index()
+    )
+
+    retained["cohort_size"] = retained["cohort_month"].map(cohort_sizes)
+    retained["retention_rate"] = retained["accounts"] / retained["cohort_size"]
+    return retained
+
+
+def retention_matrix(
+    cohorts: pd.DataFrame,
+    max_offset: int = 12,
+) -> pd.DataFrame:
+    matrix = cohorts.pivot(
+        index="cohort_month",
+        columns="month_offset",
+        values="retention_rate",
+    )
+    return matrix.reindex(columns=range(max_offset + 1)).round(4)

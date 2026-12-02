@@ -1,0 +1,72 @@
+"""Incremental extractor for the billing API.
+
+Runs on a schedule, writes partitioned Parquet to the landing bucket,
+and keeps a watermark so a retry never re-reads the whole history.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import logging
+from dataclasses import dataclass
+from pathlib import Path
+
+import pandas as pd
+import requests
+from tenacity import retry, stop_after_attempt, wait_exponential
+
+LOG = logging.getLogger("signal_desk.extract")
+BASE_URL = "https://api.example-billing.com/v2"
+PAGE_SIZE = 500
+
+
+@dataclass(frozen=True)
+class Watermark:
+    value: dt.datetime
+
+    @classmethod
+    def load(cls, path: Path) -> "Watermark":
+        if not path.exists():
+            return cls(dt.datetime(2024, 1, 1, tzinfo=dt.timezone.utc))
+        return cls(dt.datetime.fromisoformat(path.read_text().strip()))
+
+
+@retry(stop=stop_after_attempt(4), wait=wait_exponential(min=2, max=30))
+def fetch_page(session: requests.Session, cursor: str | None) -> dict:
+    response = session.get(
+        f"{BASE_URL}/subscriptions",
+        params={"updated_since": cursor, "limit": PAGE_SIZE},
+        timeout=30,
+    )
+    response.raise_for_status()
+    return response.json()
+
+
+def write_parquet(rows: list[dict], target: Path) -> None:
+    pd.DataFrame(rows).to_parquet(target, index=False)
+
+
+def extract(landing_dir: Path, watermark_path: Path) -> int:
+    watermark = Watermark.load(watermark_path)
+    session = requests.Session()
+    cursor = watermark.value.isoformat()
+    written = 0
+
+    while True:
+        payload = fetch_page(session, cursor)
+        rows = payload.get("data", [])
+        if not rows:
+            break
+
+        batch = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S")
+        target = landing_dir / f"subscriptions_{batch}_{written}.parquet"
+        write_parquet(rows, target)
+        written += len(rows)
+
+        cursor = rows[-1]["updated_at"]
+        if not payload.get("has_more"):
+            break
+
+    watermark_path.write_text(cursor)
+    LOG.info("extracted %s rows", written)
+    return written

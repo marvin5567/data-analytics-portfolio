@@ -1,0 +1,30 @@
+"""Turn model output into a ranked, human-readable driver list."""
+
+import pandas as pd
+import shap
+
+
+def top_drivers(
+    model,
+    row: pd.DataFrame,
+    top_n: int = 3,
+) -> list[dict[str, object]]:
+    explainer = shap.TreeExplainer(model)
+    values = explainer.shap_values(row)
+
+    contributions = (
+        pd.Series(values[0], index=row.columns)
+        .sort_values(key=abs, ascending=False)
+        .head(top_n)
+    )
+
+    return [
+        {
+            "feature": feature,
+            "impact": round(float(value), 3),
+            "direction": (
+                "increases risk" if value > 0 else "decreases risk"
+            ),
+        }
+        for feature, value in contributions.items()
+    ]

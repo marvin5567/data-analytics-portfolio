@@ -1,0 +1,46 @@
+"""Train, calibrate, and evaluate the churn classifier."""
+
+import pandas as pd
+from sklearn.calibration import CalibratedClassifierCV
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import TimeSeriesSplit
+from xgboost import XGBClassifier
+
+FEATURES = [
+    "sessions_30d",
+    "active_days_30d",
+    "tickets_90d",
+    "escalations_90d",
+    "failed_payments_90d",
+    "seat_utilisation",
+    "tenure_days",
+]
+
+
+def train(
+    features: pd.DataFrame,
+    labels: pd.Series,
+) -> tuple[CalibratedClassifierCV, dict[str, float]]:
+    model = XGBClassifier(
+        n_estimators=400,
+        max_depth=4,
+        learning_rate=0.03,
+        subsample=0.8,
+        colsample_bytree=0.8,
+        eval_metric="auc",
+        early_stopping_rounds=40,
+    )
+
+    calibrated = CalibratedClassifierCV(
+        model,
+        method="isotonic",
+        cv=TimeSeriesSplit(n_splits=4),
+    )
+    calibrated.fit(features[FEATURES], labels)
+
+    scores = calibrated.predict_proba(features[FEATURES])[:, 1]
+    metrics = {
+        "roc_auc": float(roc_auc_score(labels, scores)),
+        "base_rate": float(labels.mean()),
+    }
+    return calibrated, metrics

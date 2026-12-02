@@ -1,0 +1,45 @@
+"""Deterministic checks that run before an invoice can post."""
+
+from dataclasses import dataclass
+from decimal import Decimal
+
+TOLERANCE = Decimal("0.02")  # 2% variance allowed on unit price
+
+
+@dataclass(frozen=True)
+class Result:
+    ok: bool
+    reasons: tuple[str, ...]
+
+
+def validate(invoice, purchase_order, vendor) -> Result:
+    reasons: list[str] = []
+
+    if invoice.vendor.strip().lower() != vendor.name.strip().lower():
+        reasons.append("vendor_mismatch")
+
+    if invoice.purchase_order != purchase_order.number:
+        reasons.append("po_missing_or_wrong")
+
+    for line in invoice.line_items:
+        po_line = purchase_order.lines.get(line.description.lower())
+        if po_line is None:
+            reasons.append(f"line_not_on_po:{line.description}")
+            continue
+
+        variance = (
+            abs(Decimal(str(line.unit_price)) - po_line.unit_price)
+            / po_line.unit_price
+        )
+        if variance > TOLERANCE:
+            reasons.append(f"price_variance:{line.description}")
+
+    computed = sum(
+        Decimal(str(line.quantity)) * Decimal(str(line.unit_price))
+        * (1 + Decimal(str(line.tax_rate or 0)))
+        for line in invoice.line_items
+    )
+    if abs(computed - Decimal(str(invoice.total))) > Decimal("0.05"):
+        reasons.append("total_does_not_reconcile")
+
+    return Result(ok=not reasons, reasons=tuple(reasons))

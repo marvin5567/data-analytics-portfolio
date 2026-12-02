@@ -1,0 +1,148 @@
+/* =========================================================
+   COMPONENTS — components.css
+   Code blocks, toast, small shared pieces
+   ========================================================= */
+
+.code-block {
+  margin: 1.1rem 0 0;
+  border: 1px solid var(--line);
+  background: rgba(4, 7, 11, 0.78);
+  overflow: hidden;
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(14, 23, 34, 0.6);
+}
+
+.code-block-filename {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  color: var(--signal);
+}
+
+.code-block-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  transition: all var(--transition-fast);
+}
+
+.code-block-copy:hover {
+  color: var(--signal-soft);
+  border-color: var(--line);
+  background: rgba(18, 30, 44, 0.55);
+}
+
+.code-block-copy.copied {
+  color: var(--jade);
+}
+
+.code-block-copy svg {
+  width: 12px;
+  height: 12px;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  background: transparent !important;
+}
+
+.code-block code,
+.code-block pre code.hljs {
+  display: block;
+  padding: 0;
+  background: transparent !important;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.75;
+  color: #d8e2ee;
+}
+
+/* Cool-tinted highlight.js overrides */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal {
+  color: #7fdcec;
+}
+
+.hljs-string,
+.hljs-title,
+.hljs-section,
+.hljs-attribute {
+  color: #9fe8c8;
+}
+
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: #f2c879;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #566578;
+  font-style: italic;
+}
+
+.hljs-function,
+.hljs-title.function_ {
+  color: #e8eef6;
+}
+
+.hljs-type,
+.hljs-built_in {
+  color: #b6aaf5;
+}
+
+.hljs-meta,
+.hljs-meta .hljs-keyword {
+  color: #9a8cf0;
+}
+
+.hljs-variable,
+.hljs-template-variable {
+  color: #f0a4ad;
+}
+
+/* --- Toast --- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(4.2rem, 10vh, 6rem);
+  z-index: 60;
+  transform: translate(-50%, 12px);
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(95, 212, 232, 0.35);
+  background: rgba(7, 12, 18, 0.95);
+  box-shadow: var(--shadow-deep);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

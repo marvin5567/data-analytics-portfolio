@@ -1,0 +1,80 @@
+"""Feature builder for the churn model.
+
+One row per account per scoring date. Everything is point-in-time:
+no feature may read data from after the scoring date.
+"""
+
+import pandas as pd
+
+
+def build_features(
+    events: pd.DataFrame,
+    accounts: pd.DataFrame,
+    as_of: pd.Timestamp,
+) -> pd.DataFrame:
+    window_30 = events.loc[
+        events["event_at"].between(as_of - pd.Timedelta(days=30), as_of)
+    ]
+    window_90 = events.loc[
+        events["event_at"].between(as_of - pd.Timedelta(days=90), as_of)
+    ]
+
+    usage = (
+        window_30.groupby("account_id")
+        .agg(
+            sessions_30d=("event_id", "nunique"),
+            active_days_30d=("event_date", "nunique"),
+        )
+        .reset_index()
+    )
+
+    support = (
+        window_90.loc[window_90["event_type"] == "support_ticket"]
+        .groupby("account_id")
+        .agg(
+            tickets_90d=("event_id", "nunique"),
+            escalations_90d=("is_escalation", "sum"),
+        )
+        .reset_index()
+    )
+
+    billing = (
+        window_90.loc[
+            window_90["event_type"].isin(["invoice_paid", "payment_failed"])
+        ]
+        .pivot_table(
+            index="account_id",
+            columns="event_type",
+            values="event_id",
+            aggfunc="count",
+        )
+        .rename(
+            columns={
+                "invoice_paid": "paid_90d",
+                "payment_failed": "failed_payments_90d",
+            }
+        )
+        .reset_index()
+    )
+
+    features = (
+        accounts[["account_id", "plan", "seats", "tenure_days"]]
+        .merge(usage, on="account_id", how="left")
+        .merge(support, on="account_id", how="left")
+        .merge(billing, on="account_id", how="left")
+        .fillna(
+            {
+                "sessions_30d": 0,
+                "active_days_30d": 0,
+                "tickets_90d": 0,
+                "escalations_90d": 0,
+                "paid_90d": 0,
+                "failed_payments_90d": 0,
+            }
+        )
+    )
+
+    features["seat_utilisation"] = (
+        features["active_days_30d"] / features["seats"].clip(lower=1)
+    )
+    return features
